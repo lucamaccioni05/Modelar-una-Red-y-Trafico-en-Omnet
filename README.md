@@ -31,7 +31,7 @@ Network.node[2].app.packetByteSize = 125000
 Network.node[2].app.destination = 5
 ```
 | **Tamaño Buffer de los nodos** | |
-| ----------- | ------------- |
+| ------------ | ------------- |
 |![BufferNodeSize](/Graficos/analisis/BuffersCaso1.svg)| Como podemos ver en este gráfico el buffer del nodo[0] tiene un crecimiento lineal a medida que la simulacion va avanzando, pues esta recibiendo informacion del nodo[2] a la vez que genera la propia(Recibe 1 paquete por segundo y envia cada 2). Ademas podemos darnos cuenta que se generan mas rapido paquetes de los que se envian, pues el buffer del node2 tambien se va incrementando (aunque en menor medida, pues no le llega mas informacion ademas de la propia). Como podemos ver en el resto de buffers, apenas recibe un paquete lo envia. Variando su capacidad siempre entre 0 y 1 |
 
 | **Delay del buffer node5** | |
