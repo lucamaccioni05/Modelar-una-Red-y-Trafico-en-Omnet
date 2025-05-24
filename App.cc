@@ -12,6 +12,8 @@ private:
     cMessage *sendMsgEvent;
     cStdDev delayStats;
     cOutVector delayVector;
+    int packetSent;
+    int packetReceived;
 public:
     App();
     virtual ~App();
@@ -43,12 +45,16 @@ void App::initialize() {
     // Initialize statistics
     delayStats.setName("TotalDelay");
     delayVector.setName("Delay");
+    packetSent = 0;
+    packetReceived = 0;
 }
 
 void App::finish() {
     // Record statistics
     recordScalar("Average delay", delayStats.getMean());
     recordScalar("Number of packets", delayStats.getCount());
+    recordScalar("Number of packets sent", packetSent);
+    recordScalar("Number of packets received", packetReceived);
 }
 
 void App::handleMessage(cMessage *msg) {
@@ -67,6 +73,7 @@ void App::handleMessage(cMessage *msg) {
         // compute the new departure time and schedule next sendMsgEvent
         simtime_t departureTime = simTime() + par("interArrivalTime");
         scheduleAt(departureTime, sendMsgEvent);
+        packetSent++;
 
     }
     // else, msg is a packet from net layer
@@ -77,6 +84,7 @@ void App::handleMessage(cMessage *msg) {
         delayVector.record(delay);
         // delete msg
         delete (msg);
+        packetReceived++;
     }
 
 }
