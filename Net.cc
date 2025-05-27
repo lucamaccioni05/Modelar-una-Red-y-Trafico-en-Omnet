@@ -30,25 +30,37 @@ Net::~Net() {
 }
 
 void Net::initialize() {
+    Packet *helloPkt = new Packet("HelloPkt", this->getParentModule()->getIndex());
+    helloPkt->setSource(this->getParentModule()->getIndex());
+    helloPkt->setDestination(this->getParentModule()->getIndex());
+    helloPkt->setKind(2);
+    helloPkt->setByteLength(80);//esto puede variar dependiendo del tamano de la red
+    send(helloPkt, "toLnk$o", 0); // mandandolo clockwise por el Lnk[0]
 }
 
 void Net::finish() {
 }
 
 void Net::handleMessage(cMessage *msg) {
-
-    // All msg (events) on net are packets
     Packet *pkt = (Packet *) msg;
 
+    if(msg->getKind()==2){
+        if(pkt->getDestination()!=this->getParentModule()->getIndex()){
+            pkt->distancia.push_back(this->getParentModule()->getIndex());
+        }else{
+            
+        }
+    }
+    
+    
+    
+    // All msg (events) on net are packets
     // If this node is the final destination, send to App
     if (pkt->getDestination() == this->getParentModule()->getIndex()) {
         send(msg, "toApp$o");
-    }
     // If not, forward the packet to some else... to who?
-    else {
-        // We send to link interface #0, which is the
-        // one connected to the clockwise side of the ring
-        // Is this the best choice? are there others?
+    } else{
         send(msg, "toLnk$o", 0);
-    }
-}
+        }
+   }
+
