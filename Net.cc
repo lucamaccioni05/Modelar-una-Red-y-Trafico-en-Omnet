@@ -9,6 +9,7 @@ using namespace omnetpp;
 
 class Net: public cSimpleModule {
 private:
+    int nodeCount {0};
 
 public:
     Net();
@@ -35,6 +36,7 @@ void Net::initialize() {
     helloPkt->setDestination(this->getParentModule()->getIndex());
     helloPkt->setKind(2);
     helloPkt->setByteLength(80);//esto puede variar dependiendo del tamano de la red
+    helloPkt->setHopCount(0);
     send(helloPkt, "toLnk$o", 0); // mandandolo clockwise por el Lnk[0]
 }
 
@@ -46,21 +48,25 @@ void Net::handleMessage(cMessage *msg) {
 
     if(msg->getKind()==2){
         if(pkt->getDestination()!=this->getParentModule()->getIndex()){
-            pkt->distancia.push_back(this->getParentModule()->getIndex());
+            pkt->setHopCount(pkt->getHopCount()+1);
+            send(pkt, "toLnk$o", 0);
         }else{
-            
+            nodeCount = pkt->getHopCount()+1;
+            delete(pkt);
         }
-    }
-    
-    
-    
-    // All msg (events) on net are packets
-    // If this node is the final destination, send to App
-    if (pkt->getDestination() == this->getParentModule()->getIndex()) {
+    }// All msg (events) on net are packets
+     // If this node is the final destination, send to App
+    else if (pkt->getDestination() == this->getParentModule()->getIndex()) {
         send(msg, "toApp$o");
     // If not, forward the packet to some else... to who?
     } else{
-        send(msg, "toLnk$o", 0);
+        int destination = pkt->getDestination();
+        int nodeNow = this->getParentModule()->getIndex();
+
+        int sendLnk1 = (destination-nodeNow+nodeCount)%nodeCount;
+        int sendLnk0 = nodeCount - sendLnk1;
+        (sendLnk1<=sendLnk0)? send(pkt, "toLnk$o", 1) : send(pkt, "toLnk$o", 0);
+
         }
    }
 
