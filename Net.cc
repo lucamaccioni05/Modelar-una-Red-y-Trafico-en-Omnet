@@ -69,7 +69,7 @@ void Net::handleMessage(cMessage *msg) {
     if(pkt->getKind()==2){
         if(pkt->getDestination()!=this->getParentModule()->getIndex()){
             int i=0;
-            while(pkt->getArray(i)!=-1){
+            while(pkt->getArray(i)!=-1 && i < 299){
                 i++;
             }
             pkt->setArray(i, this->getParentModule()->getIndex());
@@ -85,7 +85,7 @@ void Net::handleMessage(cMessage *msg) {
         send(msg, "toApp$o");
     // If not, forward the packet to some else... to who?
     }
-    else if (arrived){
+    else if(arrived) {
         int destination = pkt->getDestination();
         int pos=0;
         for(int i=0; i<nodes-1; i++){
