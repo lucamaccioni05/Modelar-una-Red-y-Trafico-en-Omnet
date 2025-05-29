@@ -12,9 +12,9 @@ using namespace omnetpp;
 class Net: public cSimpleModule {
 private:
     int nodeCount {0};
-    std::pair<int,int> routingVector[300];
+    int routingVector[300];
     bool arrived = false;
-    int nodes=0;
+    int nodes={0};
 
     virtual void getRoutingVector(Packet *pkt);
 
@@ -46,8 +46,7 @@ void Net::initialize() {
     helloPkt->setHopCount(0);
     for(int i=0; i<300; i++){
         helloPkt->setArray(i, -1);
-        routingVector[i].first=-1;
-        routingVector[i].second=-1;
+        routingVector[i]=-1;
     }
     send(helloPkt, "toLnk$o", 0); // mandandolo clockwise por el Lnk[0]
 }
@@ -58,17 +57,10 @@ void Net::finish() {
 void Net::getRoutingVector(Packet *pkt){
     int i=0;
     while(pkt->getArray(i)!=-1 && i<299){
-        routingVector[i].first=pkt->getArray(i);
+        routingVector[i]=pkt->getArray(i);
         i++;
     }
     nodes = i+1;
-    for(int j=0; j<nodes; j++){
-        if (j<=nodes/2){
-            routingVector[j].second=0;
-        }else{
-            routingVector[j].second=1;
-        }
-    }
 }
 
 void Net::handleMessage(cMessage *msg) {
@@ -97,12 +89,12 @@ void Net::handleMessage(cMessage *msg) {
         int destination = pkt->getDestination();
         int pos=0;
         for(int i=0; i<nodes-1; i++){
-            if(routingVector[i].first==destination){
+            if(routingVector[i]==destination){
                 pos=i;
                 break;
             }
         }
-        int out = routingVector[pos].second;
+        int out = (pos<=nodes/2)? 0 : 1;
         send(msg, "toLnk$o", out);
         }
    }
