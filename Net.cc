@@ -41,7 +41,7 @@ void Net::initialize() {
     Packet *helloPkt = new Packet("HelloPkt", this->getParentModule()->getIndex());
     helloPkt->setSource(this->getParentModule()->getIndex());
     helloPkt->setDestination(this->getParentModule()->getIndex());
-    helloPkt->setKind(2);
+    helloPkt->setKind(11);
     helloPkt->setByteLength(0);//esto puede variar dependiendo del tamano de la red
     helloPkt->setHopCount(0);
     for(int i=0; i<300; i++){
@@ -66,7 +66,7 @@ void Net::getRoutingVector(Packet *pkt){
 void Net::handleMessage(cMessage *msg) {
     Packet *pkt = (Packet *) msg;
 
-    if(pkt->getKind()==2){
+    if(pkt->getKind()==11){
         if(pkt->getDestination()!=this->getParentModule()->getIndex()){
             int i=0;
             while(pkt->getArray(i)!=-1 && i < 299){
@@ -94,7 +94,7 @@ void Net::handleMessage(cMessage *msg) {
                 break;
             }
         }
-        int out = (pos<=nodes/2)? 0 : 1;
+        int out = (pos<nodes/2)? 0 : 1;
         send(msg, "toLnk$o", out);
         }
    }
