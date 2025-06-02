@@ -9,6 +9,7 @@ Integrantes: Valentino Rimada , Luca Maccioni , Agustin Melo , Angelo Zoppetti
    - [Caso 1](#caso-1-p1)
    - [Caso 2](#caso-2-p1)
 - [Tarea Diseño](#tarea-diseño)
+   - [Nuestro algoritmo](#nuestro-algoritmo)
    - [Caso 1](#caso-1-p2)
    - [Caso 2](#caso-2-p2)
 - [Conclusion Final](#conclusion-final)
@@ -92,6 +93,8 @@ El delay medio esta completamente atado a la saturacion de los buffers de toda l
 ## Tarea Diseño
 
 ### Nuestro algoritmo
+
+Nuestro algoritmo tiene se basa en una idea simple, sabiendo de antemano la topologia de la red (una red anillo), mandamos un paquete de reconocimiento, que nos diga la distancia del nodo origen al resto de nodos y usando esa informacion decidimos la mejor manera de mandar los mensajes. Importante tener en cuenta que los mensajes de reconocimiento siempre se mandan por Lnk[0]. Se comienza haciendo un reconocimiento con un paquete con el tag "helloPkt" que contiene informacion del nodo origen y el destinatario, los cuales son el mismo nodo de origen, como ya sabemos de antemano la topologia de la red, sabemos que en algun momento, si siempre es mandado por izquierda el paquete, el paquete llegara por la derecha al nodo origen. Usamos esto para determinar la distancia a los otros nodos. cuando un nodo que no es el destinatario recibe el paquete, este "firma" con su nombre y lo pasa para Lnk[0] y asi sucesivamente hasta que llega al destinatario. Teniendo el largo de la red y las firmas de los nodos, cuando queramos mandar un mensaje lo unico que hacemos es dividir en 2 el array de vectores y dependiendo del indice del nodo destinatario en el vector de distancia elgimos por donde mandarlo, la primera parte la mandamos por Lnk[0] y la otra parte por Lnk[1].
 
 
 ### Caso 1 p2:
