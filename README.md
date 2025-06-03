@@ -94,8 +94,20 @@ El delay medio esta completamente atado a la saturacion de los buffers de toda l
 
 ### Nuestro algoritmo
 
-Nuestro algoritmo tiene se basa en una idea simple, sabiendo de antemano la topologia de la red (una red anillo), mandamos un paquete de reconocimiento, que nos diga la distancia del nodo origen al resto de nodos y usando esa informacion decidimos la mejor manera de mandar los mensajes. Importante tener en cuenta que los mensajes de reconocimiento siempre se mandan por Lnk[0]. Se comienza haciendo un reconocimiento con un paquete con el tag "helloPkt" que contiene informacion del nodo origen y el destinatario, los cuales son el mismo nodo de origen, como ya sabemos de antemano la topologia de la red, sabemos que en algun momento, si siempre es mandado por izquierda el paquete, el paquete llegara por la derecha al nodo origen. Usamos esto para determinar la distancia a los otros nodos. cuando un nodo que no es el destinatario recibe el paquete, este "firma" con su nombre y lo pasa para Lnk[0] y asi sucesivamente hasta que llega al destinatario. Teniendo el largo de la red y las firmas de los nodos, cuando queramos mandar un mensaje lo unico que hacemos es dividir en 2 el array de vectores y dependiendo del indice del nodo destinatario en el vector de distancia elgimos por donde mandarlo, la primera parte la mandamos por Lnk[0] y la otra parte por Lnk[1].
+ 
+| incializacion de "helloPkt" | eleccion del Lnk |
+| ------------ | ------------- |
+| ![HelloPktInitialize](Graficos/diseño/helloPktInit.png)| ![eleccionLnk](Graficos/diseño/Lnk.png)|
 
+Nuestro algoritmo se basa en una idea simple, sabiendo de antemano la topologia de la red (una red anillo), mandamos un paquete de reconocimiento que nos diga la distancia del nodo origen al resto de nodos. Usamos esa informacion decidiendo la mejor manera de mandar los mensajes eligiendo Lnk[0] o Lnk[1].
+#### primer paso:
+ Inicializamos el paquete "helloPkt" con el nodo inicial y el destino, los cuales son el mismo, el tipo de paquete (elegimos el tipo 11 porque si elegiamos un valor <=7 lo tomaba como el indice) y luego inicializamos 2 arrays de tamano 300 (en caso de que no sepamos el tamano y este sea muy grande) en (-1) uno para los paquetes de reconocimiento ("array") y otro para cada nodo ("routingVector"). 
+ #### segundo paso:
+ Mandamos el paquete por Lnk[0], cuando un nodo, que no es el destino/origen, recibe el paquete de reconocimiento itera el "array", y cuando encuentra un indice cuyo valor es igual a (-1) lo cambia por su nombre y lo manda por Lnk[0], asi todos los nodos "firman" hasta que llega a destino Sabemos que el paquete le va a llegar al nodo destino por Lnk[1] ya que suponemos la topologia de la red, ademas contendra un array con todos los nodos que conforman la red y en orden. 
+ #### tercer paso:
+ Copiamos los datos del "array" al "routingVector", obtenemos el tamano de la red y desechamos el paquete. Con estos datos, podemos elegir por donde mandar el paquete por el camino mas optimo, esto lo hacemos obteniendo el indice del nodo destino del vector de enrutamiento del nodo actual y esa posicion chequeamos: si es < (tamano de red/2) lo mandamos por Lnk[0] de lo contrario usamos Lnk[1].
+#### fallos de este algoritmo:
+A la misma vez que se estan mandando los "helloPkt" se estan enviando los msg, por lo que perdemos esos paquetes, una solucion seria que mientras no se conozca la red, guardamos en un buffer estos paquetes y los enviamos a la app en el momento que terminamos de computar el vector de enrutamiento.
 
 ### Caso 1 p2:
 ```
