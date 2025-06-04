@@ -168,6 +168,16 @@ Ahora, con nuestro algoritmo de enrutamiento, no existe un unico camino hacia el
 
 Al funcionar el algoritmo, como los nodos toman la desicion de enviar paquetes por la ruta mas optima podemos distinguir que la estabilidad en la red se alcanza con una generacion de paquetes mayor (exponencial(1)) que sin nuestra implementacion (exponencial(7)), esto es muy bueno, pues llegan mas paquetes en menor tiempo. Y al igual que en la parte 1, el delay de los paquetes esta atado exclusivamente a la saturacion de los buffers, como los buffers no se saturan, podemos ver que la llegada de paquetes es practicamente siempre igual!!
 
+## Carga Ofrecida vs Carga Útil:
+
+| **Carga Ofrecida vs Carga Útil Caso 1** | **Carga Ofrecida vs Carga Útil Caso 2** |
+| ------------ | ------------- |
+| ![COvdCUCase1](/Graficos/CargaOfrecidaVsCargaUtilCaso1.png) | ![COvdCUCase1](/Graficos/CargaOfrecidaVsCargaUtilCaso2.png)|
+
+Mediante esta métrica podemos observar la eficiencia del sistema frente a carga creciente.
+Ambos gráficos muestran una comparativa entre el sistema base y el sistema final (con el algoritmo implementado) el de la izquierda corresponde al caso 1 (solo los Nodos 0 y 2 envían paquetes al Nodo 5) y el de la derecha corresponde al caso 2 (todos los nodos envían paquetes al Nodo 5). El eje X muestra la cantidad de paquetes ENVIADOS por segundo mientras que el eje Y representa la cantidad de paquetes RECIBIDOS por segundo.
+En ambos casos podemos concluir que el sistema final (con el algoritmo implementado) se desenvuelve mejor que el sistema base, soportando el aumento de la carga ofrecida de manera mas eficiente que el sistema base.
+Como se puede observar en ambos casos el sistema final se "plancha" con una carga util de aproximadamente 2 paquetes por segundo lo cual dobla el desempeño del sistema base.
 
 
 ## Conclusion Final:
