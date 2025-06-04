@@ -12,6 +12,7 @@ Integrantes: Valentino Rimada , Luca Maccioni , Agustin Melo , Angelo Zoppetti
    - [Nuestro algoritmo](#nuestro-algoritmo)
    - [Caso 1](#caso-1-p2)
    - [Caso 2](#caso-2-p2)
+- [Carga Ofrecida vs Carga Útil](#carga-ofrecida-vs-carga-util)
 - [Conclusion Final](#conclusion-final)
 
 ## Introduccion
